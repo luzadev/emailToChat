@@ -1,0 +1,20 @@
+node_modules
+out
+release
+dist
+.DS_Store
+.env
+.env.local
+*.log
+
+# App data
+data/
+sessions/
+
+# whatsapp-web.js runtime
+.wwebjs_cache/
+.wwebjs_auth/
+
+# Editor
+.vscode/
+.idea/

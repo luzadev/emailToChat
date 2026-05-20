@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    @apply font-sans antialiased text-ink-900 dark:text-ink-50;
+    background-color: theme('colors.ink.50');
+    background-image: theme('backgroundImage.mesh-light');
+    background-attachment: fixed;
+  }
+  .dark body {
+    background-color: theme('colors.ink.950');
+    background-image: theme('backgroundImage.mesh-dark');
+  }
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+  details > summary {
+    @apply cursor-pointer select-none;
+  }
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-ink-300/60 dark:bg-ink-700/60;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ink-400/80 dark:bg-ink-600/80;
+  }
+}
+
+@layer components {
+  /* ------- Glass surfaces ------- */
+  .glass {
+    @apply relative border border-ink-200/70 bg-white/70 backdrop-blur-xl
+           shadow-depth
+           dark:border-white/[0.06] dark:bg-white/[0.03];
+  }
+  .glass-strong {
+    @apply relative border border-ink-200 bg-white/90 backdrop-blur-2xl
+           shadow-depth-lg
+           dark:border-white/[0.08] dark:bg-ink-900/70;
+  }
+
+  /* ------- Card (used everywhere) ------- */
+  .card {
+    @apply glass rounded-xl;
+  }
+
+  /* ------- Buttons ------- */
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-1.5
+           text-sm font-medium tracking-tight transition-all duration-150
+           focus:outline-none focus:ring-2 focus:ring-offset-2
+           focus:ring-offset-ink-50 dark:focus:ring-offset-ink-950
+           disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:shadow-none
+           active:scale-[0.98];
+  }
+  .btn-primary {
+    @apply btn text-white focus:ring-brand-500/70
+           bg-gradient-to-br from-brand-500 via-brand-600 to-brand-700
+           hover:from-brand-400 hover:via-brand-500 hover:to-brand-600
+           shadow-glow-sm hover:shadow-glow
+           dark:from-brand-400 dark:via-brand-500 dark:to-brand-600;
+  }
+  .btn-secondary {
+    @apply btn bg-white/70 text-ink-800 hover:bg-white
+           border border-ink-200 focus:ring-ink-400
+           shadow-sm hover:shadow
+           dark:bg-white/[0.04] dark:text-ink-100 dark:border-white/[0.08]
+           dark:hover:bg-white/[0.08];
+  }
+  .btn-ghost {
+    @apply btn text-ink-700 hover:bg-ink-200/60 focus:ring-ink-400
+           dark:text-ink-200 dark:hover:bg-white/[0.06];
+  }
+  .btn-danger {
+    @apply btn text-white focus:ring-red-500/70
+           bg-gradient-to-br from-red-500 to-red-700
+           hover:from-red-400 hover:to-red-600
+           shadow-glow-danger;
+  }
+  .btn-accent {
+    @apply btn text-white focus:ring-neon-cyan/70
+           bg-gradient-to-br from-neon-cyan via-brand-500 to-neon-purple
+           hover:brightness-110
+           shadow-glow-cyan;
+  }
+
+  /* ------- Inputs ------- */
+  .input {
+    @apply w-full rounded-lg border border-ink-200 bg-white/80 px-3 py-2 text-sm shadow-sm
+           placeholder:text-ink-400
+           focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30
+           transition-all duration-150
+           dark:border-white/[0.08] dark:bg-white/[0.04] dark:text-ink-100
+           dark:placeholder:text-ink-500 dark:focus:bg-white/[0.06]
+           dark:focus:ring-brand-400/40;
+  }
+
+  /* ------- Misc ------- */
+  .label {
+    @apply text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-500 dark:text-ink-400;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium
+           border border-transparent;
+  }
+  .pill-success {
+    @apply pill bg-emerald-500/10 text-emerald-600 border-emerald-500/20
+           dark:bg-emerald-400/10 dark:text-emerald-300;
+  }
+  .pill-warn {
+    @apply pill bg-amber-500/10 text-amber-700 border-amber-500/20
+           dark:bg-amber-400/10 dark:text-amber-300;
+  }
+  .pill-danger {
+    @apply pill bg-red-500/10 text-red-700 border-red-500/20
+           dark:bg-red-400/10 dark:text-red-300;
+  }
+  .pill-info {
+    @apply pill bg-brand-500/10 text-brand-700 border-brand-500/20
+           dark:bg-brand-400/10 dark:text-brand-300;
+  }
+  .pill-muted {
+    @apply pill bg-ink-200/60 text-ink-700 border-ink-200
+           dark:bg-white/[0.06] dark:text-ink-300 dark:border-white/[0.08];
+  }
+
+  /* ------- Logo / Brand gradient text ------- */
+  .gradient-text {
+    @apply bg-clip-text text-transparent
+           bg-gradient-to-br from-brand-500 via-neon-purple to-neon-cyan;
+  }
+  .gradient-text-glow {
+    @apply gradient-text;
+    filter: drop-shadow(0 0 18px rgba(99, 102, 241, 0.35));
+  }
+
+  /* Animated subtle border for active items */
+  .ring-glow {
+    box-shadow:
+      0 0 0 1px rgba(99, 102, 241, 0.35),
+      0 0 20px -2px rgba(99, 102, 241, 0.5);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+}
